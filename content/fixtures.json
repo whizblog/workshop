@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "workshop-begin",
+    "title": "Meet your content backend",
+    "summary": "Connect the pieces without putting a secret in the browser.",
+    "content": "## What you will build\n\nA small publication with content in Whiz and a frontend you control. This codelab is itself an example of that arrangement.\n\n### Your checkpoint\n\n- Run this starter locally in fixture mode.\n- Open a lesson and mark it complete.\n- Refresh the page: completion stays in this browser.\n\n### Connect your account\n\nCopy `.env.example` to `.env`. Get an API key from Whiz Settings → Developer. Keep it in server environment variables.\n\nThe next lesson explains how courses are represented. Whiz stores posts and metadata; this application implements the course interface.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-workshop", "headless"],
+    "metadata": {
+      "starter": "workshop",
+      "course": "headless-101",
+      "course_title": "Build with Whiz",
+      "order": 1,
+      "minutes": 5,
+      "prerequisites": []
+    }
+  },
+  {
+    "slug": "workshop-model",
+    "title": "Model a course with metadata",
+    "summary": "A lesson is Markdown. Its position and prerequisites are structured fields.",
+    "content": "## Separate the lesson from its navigation\n\nWrite instructions in the Markdown body. Use metadata for relationships:\n\n```json\n{\n  \"starter\": \"workshop\",\n  \"course\": \"headless-101\",\n  \"course_title\": \"Build with Whiz\",\n  \"order\": 2,\n  \"minutes\": 7,\n  \"prerequisites\": [\"workshop-begin\"]\n}\n```\n\n### Your checkpoint\n\nFind this object in `content/fixtures.json`. Change the estimated minutes and reload the app.\n\nCourse grouping, order, and prerequisite links are implemented by this starter. Prerequisites are guidance; completion does not lock lessons.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-workshop", "metadata"],
+    "metadata": {
+      "starter": "workshop",
+      "course": "headless-101",
+      "course_title": "Build with Whiz",
+      "order": 2,
+      "minutes": 7,
+      "prerequisites": ["workshop-begin"]
+    }
+  },
+  {
+    "slug": "workshop-fetch",
+    "title": "Read published content safely",
+    "summary": "Filter, paginate, retrieve bodies, and handle failures explicitly.",
+    "content": "## Read on the server\n\nThe Whiz content API requires authentication. This starter calls it from Server Components, then sends rendered lessons to the browser.\n\n1. List posts with `status=published` and your starter tag.\n2. Follow pagination until all matching summaries are loaded.\n3. Fetch each slug to retrieve its Markdown body.\n4. Check publication status and the starter marker again before rendering.\n\n### Your checkpoint\n\nRun `npm test` to exercise pagination, draft exclusion, and failure handling with a local mock API. Tests do not need a Whiz account.\n\nThis starter sanitizes generated HTML before rendering it. Browser-local progress is separate from Whiz content.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-workshop", "api"],
+    "metadata": {
+      "starter": "workshop",
+      "course": "headless-101",
+      "course_title": "Build with Whiz",
+      "order": 3,
+      "minutes": 8,
+      "prerequisites": ["workshop-model"]
+    }
+  },
+  {
+    "slug": "workshop-publish",
+    "title": "Publish your own workshop",
+    "summary": "Seed a few lessons, review them, then deploy your frontend.",
+    "content": "## Take it live\n\nUse a dedicated Whiz account for a demo if you prefer to keep sample content separate.\n\n```bash\n# Creates drafts; never silently overwrites an existing slug.\nnpm run seed\n\n# After reviewing the content, intentionally publish sample entries.\nnpm run seed -- --publish --update\n```\n\nSet `WHIZ_SOURCE=api` and provide `WHIZ_API_KEY` in your server environment. Deploy this app to a host that supports Next.js server rendering.\n\n### Your checkpoint\n\nEdit a published lesson in Whiz and reload its page. API mode reads fresh content on each request.\n\nYou have a course authoring backend without building a separate editor. Shared learner accounts, grading, and code execution are future application features.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-20T10:00:00Z",
+    "tags": ["starter-workshop", "deployment"],
+    "metadata": {
+      "starter": "workshop",
+      "course": "headless-101",
+      "course_title": "Build with Whiz",
+      "order": 4,
+      "minutes": 6,
+      "prerequisites": ["workshop-fetch"]
+    }
+  }
+]
