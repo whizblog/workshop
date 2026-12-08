@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getCourses } from '../lib/content.mjs';
 import Progress from '../components/Progress';
-export const dynamic = 'force-dynamic';
 export default async function Home() {
   const courses = await getCourses();
   const lessons = courses.flatMap((c) => c.lessons);

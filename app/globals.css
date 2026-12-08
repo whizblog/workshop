@@ -531,3 +531,12 @@ footer {
     padding: 23px;
   }
 }
+
+.demo-banner {
+  padding: 10px 22px;
+  text-align: center;
+  font-size: 13px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}

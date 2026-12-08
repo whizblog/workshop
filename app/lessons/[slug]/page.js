@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { getCourses } from '../../../lib/content.mjs';
 import { renderMarkdown } from '../../../lib/markdown.mjs';
 import Progress from '../../../components/Progress';
-export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const lesson = (await getCourses())
@@ -77,4 +76,10 @@ export default async function Lesson({ params }) {
       </article>
     </div>
   );
+}
+
+export async function generateStaticParams() {
+  if (process.env.WHIZ_STATIC_EXPORT !== '1') return [];
+  const posts = (await getCourses()).flatMap((c) => c.lessons);
+  return posts.map((post) => ({ slug: post.slug }));
 }
