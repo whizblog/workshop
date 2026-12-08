@@ -6,26 +6,37 @@ export default async function Home() {
   const lessons = courses.flatMap((c) => c.lessons);
   return (
     <>
-      <section className="hero">
-        <span className="eyebrow">Learn by making / powered by Whiz</span>
-        <h1>
-          A small workshop.
-          <br />
-          <span>A useful new skill.</span>
-        </h1>
-        <p>
-          Practical guides with a clear next step. Pick a course, follow the
-          checkpoints, and leave with something that works.
-        </p>
-        <div className="stats">
-          <span>
-            {courses.length} course{courses.length !== 1 ? 's' : ''}
-          </span>
-          <span>{lessons.length} hands-on lessons</span>
-          <span>
-            {lessons.reduce((sum, p) => sum + p.metadata.minutes, 0)} minutes of
-            making
-          </span>
+      <section className="hero workshop-hero">
+        <div>
+          <span className="eyebrow">Learn by making / powered by Whiz</span>
+          <h1>
+            A small workshop.
+            <br />
+            <span>A useful new skill.</span>
+          </h1>
+          <p>
+            Practical guides with a clear next step. Pick a course, follow the
+            checkpoints, and leave with something that works.
+          </p>
+          <div className="stats">
+            <span>
+              {courses.length} course{courses.length !== 1 ? 's' : ''}
+            </span>
+            <span>{lessons.length} hands-on lessons</span>
+            <span>
+              {lessons.reduce((sum, p) => sum + p.metadata.minutes, 0)} minutes
+              of making
+            </span>
+          </div>
+        </div>
+        <div className="workshop-art" aria-hidden="true">
+          <div className="book book-back">Learn.</div>
+          <div className="book book-front">
+            Make
+            <br />
+            something.
+          </div>
+          <span className="book-note">One useful skill at a time.</span>
         </div>
       </section>
       {courses.map((course) => (
