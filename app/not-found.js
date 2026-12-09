@@ -1,12 +1,10 @@
+import Link from 'next/link';
 export default function NotFound() {
   return (
-    <section className="hero">
-      <span className="eyebrow">404 / not found</span>
-      <h1>This page is not here.</h1>
-      <p>The content may be unpublished or the link may have changed.</p>
-      <a className="button" href="/">
-        Return home
-      </a>
+    <section style={{ padding: '40px 20px' }}>
+      <h1>Page not found</h1>
+      <p>This content is not available.</p>
+      <Link href="/">Return to the workshop</Link>
     </section>
   );
 }

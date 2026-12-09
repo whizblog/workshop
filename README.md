@@ -83,3 +83,13 @@ Serve `out/` below the same path. Static previews retain browser-local progress 
 ## Appearance
 
 Use the visible **Light** and **Dark** controls. The first visit follows the operating system; an explicit choice is saved for this starter and retained across pages and reloads. Theme controls work even when browser storage is unavailable. A `?theme=light` or `?theme=dark` URL temporarily selects a theme without overwriting a saved choice, which also lets gallery previews match their surrounding theme.
+
+## Reader workspace
+
+A learning dashboard that recommends the next lesson from prerequisites, progress, and available time.
+
+- Time-budget planner
+- Prerequisite-aware next lesson
+- Device-local progress
+
+Whiz supplies the published Markdown and structured metadata. Reader preferences, notes, and progress are local to this device; exports download files without uploading them. No new API credentials or backend writes are introduced by these controls.
