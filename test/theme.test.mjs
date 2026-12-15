@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { fileURLToPath } from 'node:url';
 const source = await readFile(
   new URL('../public/theme.js', import.meta.url),
   'utf8',
@@ -39,18 +40,22 @@ function start({ saved, query = '', dark = false, blocked = false } = {}) {
       writes.push([key, value]);
     },
   };
-  runInNewContext(source, {
-    document,
-    window,
-    localStorage,
-    URLSearchParams,
-    CustomEvent: class {
-      constructor(type, options) {
-        this.type = type;
-        this.detail = options.detail;
-      }
+  runInNewContext(
+    source,
+    {
+      document,
+      window,
+      localStorage,
+      URLSearchParams,
+      CustomEvent: class {
+        constructor(type, options) {
+          this.type = type;
+          this.detail = options.detail;
+        }
+      },
     },
-  });
+    { filename: fileURLToPath(new URL('../public/theme.js', import.meta.url)) },
+  );
   return {
     root,
     window,
